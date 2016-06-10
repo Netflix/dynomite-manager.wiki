@@ -14,6 +14,7 @@ The following operations are currently implemented in [DynomiteAdmin](https://gi
 * `/cluster_describe`: responds with a JSON file of the cluster level information
 * `/s3backup`: forces an S3 backups
 * `/s3restore`:  forces an S3 restore
+* `/takesnapshot`: persist the storage data (if Redis) to the drive (based on configuration properties, this can be RDB or AOF)
 
 # Example
 
