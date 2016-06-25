@@ -6,7 +6,7 @@ If you plan to use the default configuration, [DynomitemanagerConfiguration](htt
 *  `ASG_NAME` 
 *  `AUTO_SCALE_GROUP`
 
-# Setting up AWS Roles:
+## Setting up AWS Roles:
 In order to access the AWS services and metadata information, the user must setup the proper IAM roles (for example add a Dynomite role) and on the launch configuration that role can be used. The IAM roles need to have access to iam/security-credentials/ for the following services (depending on the environment)
 * EC2
 * S3 (for backups/restores)
