@@ -49,6 +49,9 @@ In order to access the AWS services and metadata information, the user must setu
 * S3 (for backups/restores)
 * SimpleDB (if this use as the IConfigSource)
 
+### S3 Backups and Restores
+In order to make backups and restore feature to work, Dynomite-manager must have access to `/mnt/data` and the directory must be configured in the configured in the data store configuration (e.g. Redis) as the location of the persisting the data.
+
 ## Host Supplier
 One can provide its own host supplier. In this case the `config.isEurekaHostSupplierEnabled()` must return [false](https://github.com/Netflix/dynomite-manager/blob/35e2b2c4c4e19b92ccf3f50d013e61185ffc0fdb/dynomitemanager/src/main/java/com/netflix/dynomitemanager/defaultimpl/DynomitemanagerConfiguration.java#L636-L639).
 
