@@ -7,5 +7,6 @@
   * [[REST API]]
 * [[Configuration]]
   * [[Token Management]]
+  * [[AWS Deployment]]
 * [[How to contribute]]
 * [[FAQ]]   
