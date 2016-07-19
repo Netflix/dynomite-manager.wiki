@@ -12,9 +12,14 @@ The following operations are currently implemented in [DynomiteAdmin](https://gi
 * `/stopstorageprocess`: stops storage process
 * `/get_seeds`: responds with the hostnames and tokens
 * `/cluster_describe`: responds with a JSON file of the cluster level information
-* `/s3backup`: forces an S3 backups
-* `/s3restore`:  forces an S3 restore
+* `/backup`: forces an S3 backups
+* `/restore`:  forces an S3 restore
 * `/takesnapshot`: persist the storage data (if Redis) to the drive (based on configuration properties, this can be RDB or AOF)
+* `/status`:  returns the status of the processes managed by Dynomitemanager and itself. For example:
+
+![screen shot 2016-07-19 at 11 42 29 am](https://cloud.githubusercontent.com/assets/4562887/16962323/eefd9390-4da5-11e6-83c3-74373e6aee87.png)
+
+
 
 # Example
 
