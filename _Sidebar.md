@@ -6,7 +6,7 @@
   * [[S3 Backups and Restores]]
   * [[REST API]]
 * [[Getting Started]]
-* [[Configuration]]
+  * [[Example]]
   * [[Token Management]]
   * [[AWS Deployment]]
 * [[How to contribute]]
