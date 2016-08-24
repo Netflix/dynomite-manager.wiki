@@ -1,5 +1,7 @@
 ## AWS Settings
 
+Author: Diego Pacheco @diegopacheco
+
 #### 0. You will need an cassandra cluster
 
 Follow the steps here => https://gist.github.com/diegopacheco/08dc5b9f94ef3d788c95c924b6d35f40
