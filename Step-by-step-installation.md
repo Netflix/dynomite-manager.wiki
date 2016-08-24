@@ -857,7 +857,7 @@ For TAGS: key: name value: asg_dynomite<BR>
 All Set! Now we can ssh in one of the 3 boxes to play with the REST operations!
 
 
-## Now you can call any of this REST operations - They all work :-)
+## REST endpoints
 ```bash
 curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/takesnapshot
 curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/start
@@ -982,12 +982,12 @@ pid 8124's current affinity list: 0,1
 2016-06-30 03:01:44 INFO  FloridaServer:142 - Starting task scheduler
 2016-06-30 03:01:44 INFO  QuartzScheduler:472 - Scheduler DefaultQuartzScheduler_$_NON_CLUSTERED started.
 2016-06-30 03:01:44 INFO  ProcessMonitorTask:165 - Running checkProxyProcess command: ps -ef | grep  '[/]apps/dynomite/bin/dynomite'
-2016-06-30 03:01:44 INFO  ProcessMonitorTask:102 - ProcessMonitor state: InstanceState{isSideCarProcessAlive=true, isBootstrapping=false, isStorageProxyAlive=true, isStorageProxyProcessAlive=false, isStorageAlive=true, isHealthy=true, isProcessMonitoringSuspended=false}, time elapsted to check (micros): 40004
+2016-06-30 03:01:44 INFO  ProcessMonitorTask:102 - ProcessMonitor state: InstanceState{isSideCarProcessAlive=true, isBootstrapping=false, isStorageProxyAlive=true, isStorageProxyProcessAlive=false, isStorageAlive=true, isHealthy=true, isProcessMonitoringSuspended=false}, time elapsed to check (micros): 40004
 2016-06-30 03:01:44 INFO  AWSMembership:265 - Fetch current permissions for vpc env of running instance
 
 ```
 
-## Trouble Shooting:
+## Troubleshooting:
 
 ## Make sure you have all this OS_ENV vars:
 ```bash
