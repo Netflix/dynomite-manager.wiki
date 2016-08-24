@@ -1330,7 +1330,7 @@ Make sure you have the OS env var called NETFLIX_APP pointing to the right Secur
 ## More on Redis Persistence check
 ```bash
 Look for the BGREWRITEAOF Command
-http://zdk.github.io/redis-backup-and-restore
+http://redis.io/topics/persistence
 ```
 
 ## Some important Classes for Configs:
