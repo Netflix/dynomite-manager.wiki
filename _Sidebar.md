@@ -5,6 +5,7 @@
   * [[Monitoring and Insights Integration]]
   * [[S3 Backups and Restores]]
   * [[REST API]]
+* [[Getting Started]]
 * [[Configuration]]
   * [[Token Management]]
   * [[AWS Deployment]]
