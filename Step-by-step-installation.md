@@ -460,7 +460,7 @@ We can check Redis log too. With the bash alias rlog.
 It's time to Download, Build and Install Dynomite Manager
 ```bash
 cd ~
-git clone -b v0.1.0-working-04-07-2016 https://github.com/diegopacheco/dynomite-manager-1.git
+git clone git@github.com:Netflix/dynomite-manager.git
 cd dynomite-manager-1/
 ./gradlew clean build
 ```
