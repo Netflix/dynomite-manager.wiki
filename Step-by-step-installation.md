@@ -1,12 +1,99 @@
-## AWS Settings
+# AWS Deployment
 
 Author: [Diego Pacheco](https://github.com/diegopacheco)
 
-#### 0. You will need an cassandra cluster
+## Install Cassandra for Token Management
 
-Follow the steps here => https://gist.github.com/diegopacheco/08dc5b9f94ef3d788c95c924b6d35f40
 
-#### 1. Create a Role called: dynomite
+### Install java 8
+```bash
+# Remove java 7
+sudo yum remove -y java
+
+# Install basic packages
+sudo yum install -y git
+
+# Download and install java 8
+wget --no-cookies --no-check-certificate --header "Cookie: gpw_e24=http%3A%2F%2Fwww.oracle.com%2F; oraclelicense=accept-securebackup-cookie" "http://download.oracle.com/otn-pub/java/jdk/8u45-b14/jdk-8u45-linux-x64.tar.gz"
+tar -xzvf jdk-8u45-linux-x64.tar.gz
+rm -rf jdk-8u45-linux-x64.tar.gz
+
+# Configure JAVA_HOME
+sudo vim ~/.bashrc
+```
+```bash
+alias cls='clear'
+
+export JAVA_HOME=~/jdk1.8.0_45
+export JRE_HOME=~/jdk1.8.0_45/jre
+export PATH=$PATH:~/jdk1.8.0_45/bin:/~/jdk1.8.0_45/jre/bin
+```
+```bash
+source ~/.bashrc 
+java -version
+```
+
+### Cassandra 2.x
+```bash
+wget https://archive.apache.org/dist/cassandra/2.1.9/apache-cassandra-2.1.9-bin.tar.gz
+tar -xzvf apache-cassandra-2.1.9-bin.tar.gz
+rm -rf apache-cassandra-2.1.9-bin.tar.gz
+```
+
+### Configure the Cassandra Cluster
+
+```bash
+# your_server_ip - copy the IP
+hostname -i
+vim ~/apache-cassandra-2.1.9/conf/cassandra.yaml
+```
+```yaml
+cluster_name: 'Test Cluster'
+listen_address: your_server_ip
+rpc_address: your_server_ip
+seed_provider:
+  - class_name: org.apache.cassandra.locator.SimpleSeedProvider
+    parameters:
+         - seeds: "ip1,ip2,...ipN"
+endpoint_snitch: GossipingPropertyFileSnitch
+```
+
+### Start up the Cassandra cluster 
+
+```bash
+# on each Cassandra node... 
+cd ~/apache-cassandra-2.1.9
+bin/cassandra start
+```
+
+### Open EC2 Security Group ports
+```bash
+7000
+9160
+9042
+```
+
+### Test data replication with `cqlsh` 
+
+```bash
+# Connect to any node - you can run: hostname -i to get the IP
+apache-cassandra-2.1.9/bin/cqlsh IP
+```
+```bash
+CREATE KEYSPACE CLUSTER_TEST WITH REPLICATION = { 'class' : 'SimpleStrategy', 'replication_factor' : 3 }; 
+USE CLUSTER_TEST;
+CREATE TABLE TEST ( key text PRIMARY KEY, value text);
+INSERT INTO TEST (key,value) VALUES ('1', 'works');
+SELECT * from TEST;
+```
+```bash
+# Connect to any other node - you can run: hostname -i to get the IP - check for data replication
+apache-cassandra-2.1.9/bin/cqlsh IP
+USE CLUSTER_TEST;
+SELECT * from TEST;
+```
+
+## Create a AWS Role called: dynomite
 
 Goto Identity and Access Management(https://console.aws.amazon.com/iam/home?region=us-west-2#roles) at Roles.<BR> 
 Create a new role called: dynomite and add the policies: <BR>
@@ -16,12 +103,12 @@ Create a new role called: dynomite and add the policies: <BR>
    <li>IAMFullAccess
 </ul>
 
-#### 2. Create S3 bucket
+## Create S3 bucket
 
 Goto S3(https://console.aws.amazon.com/s3/home?region=us-west-2#) and create bucket called: dynomite-backup.
 Goto Properties-> Permissions and them add: Any Authenticated AWS User (List, Upload/Delete/View/Edit).
 
-#### 2. Setup Dynomite and Dynomite Manager + Build an AMI
+## Setup Dynomite and Dynomite Manager + Build an AMI
 
 2.1. Create a Amazon Linux AMI Box <br><br>
 2.1.1. Select The Instance type: m4.large Or anything you like it. <br><br>
@@ -745,7 +832,7 @@ Image Description: BASE_DYNOMITE_MANAGER <BR>
 HD: 20GB(Or anything you like it).
 
 
-#### 3. Create Lunch Config
+## Create Launch Config
 
 Go to the Launch Configuration(https://us-west-2.console.aws.amazon.com/ec2/autoscaling/home?region=us-west-2#LaunchConfigurations:) and create a LC: <BR>
 
@@ -758,7 +845,7 @@ Storage: 20GB(Or anything you like it) <BR>
 Security Group: Select - sg_asg_dynomite_florida <BR>
 For PEM file pick anyone you want it.
 
-#### 4. Create ASG
+## Create ASG
 
 Now is the time to create a Autoscaling group. Goto ASG(https://us-west-2.console.aws.amazon.com/ec2/autoscaling/home?region=us-west-2#AutoScalingGroups:view=details) and create a new one: <BR>
 Select the Launch Configuration: lc_dynomite_manager<BR>
