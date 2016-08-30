@@ -3,7 +3,7 @@
   * [[Cold Bootstraping]]  
   * [[Service Discovery and Healthcheck]] 
   * [[Monitoring and Insights Integration]]
-  * [[S3 Backups and Restores]]
+  * [[Backups and Restores]]
   * [[REST API]]
 * [[Getting Started]]
   * [[Step by step installation]]
