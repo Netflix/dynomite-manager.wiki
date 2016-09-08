@@ -55,9 +55,11 @@ The client code can be found in [CassandraInstranceFactory](https://github.com/N
 ## How can I see the token assigned token on each Dynomite node
 ### REST API to Dynomite manager
 
-/get_seeds: responds with the hostnames and tokens
-/cluster_describe: responds with a JSON file of the cluster level information
-/status: returns the status of the processes managed by Dynomitemanager and itself, including the token of the node
+`/get_seeds`: responds with the hostnames and tokens
+
+`/cluster_describe`: responds with a JSON file of the cluster level information
+
+`/status`: returns the status of the processes managed by Dynomite-manager and itself, including the token of the node
 
 ### Dynomite's YAML
 The YAML contains the tokens. Dynomite-manager re-writes the YAML whenever a new node joins the ring, such that it is always up to date.
