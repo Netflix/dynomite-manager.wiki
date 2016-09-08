@@ -4,6 +4,9 @@ Dynomite and Cassandra share a lot of commonalities on the way they use tokens. 
 ## Token calculation
 Dynomite-manager calculates the token of every node by looking at the number of slots (nodes), by which the token range is divided in the rack, and the position of the node. The tokens are then stored in an external data store along with application id, availability zone, datacenter, instance id, hostname, and elastic IP.  Since nodes are by nature volatile in the cloud, if a node gets replaced, Dynomite-manager in the new node queries the data store to find if a token was pre-generated. At Netflix, we leverage a Cassandra cluster to store this information.
 
+## Node Replacement
+Since we run Dynomite on the cloud at any point of time a node can die. Leveraging auto-scaling a new instance is booted and the first process that it loads is the tomcat server that hosts Dynomite-manager. Dynomite-manager receives the list of nodes in the same auto-scaling group from AWS, and the list of nodes from the external Cassandra cluster that contains the tokens. It compares the two and determines which token is _dead_, since the node has been terminated. It then self-assigns that _dead_ token, and follows the warm up procedure so that there is no data loss.
+
 ## Token Management
 An external structured persistent data store system has to be used. This can be done by implementing the interface [IAppsInstanceFactory](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager/src/main/java/com/netflix/dynomitemanager/identity/IAppsInstanceFactory.java).
 If you plan to use Cassandra to handle the tokens the following KEYSPACE and TABLE definitions can be used:
@@ -46,3 +49,14 @@ If you plan to use Cassandra to handle the tokens the following KEYSPACE and TAB
 	  AND speculative_retry = 'NONE';
 
 The client code can be found in [CassandraInstranceFactory](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager/src/main/java/com/netflix/dynomitemanager/identity/CassandraInstanceFactory.java).
+
+## How can I see the token assigned token on each Dynomite node
+### REST API to Dynomite manager
+
+/get_seeds: responds with the hostnames and tokens
+/cluster_describe: responds with a JSON file of the cluster level information
+/status: returns the status of the processes managed by Dynomitemanager and itself, including the token of the node
+
+### Dynomite's YAML
+The YAML contains the tokens. Dynomite-manager re-writes the YAML whenever a new node joins the ring, such that it is always up to date.
+
