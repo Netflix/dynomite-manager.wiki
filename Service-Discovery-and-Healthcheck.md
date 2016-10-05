@@ -2,7 +2,7 @@
 Dynomite-manager schedules a Quartz (lightweight thread) every 15 seconds that checks the health of both Dynomite and the underlying storage engine. Since most of our current production deployments leverage Redis, or storage engines based on Redis Serialization Protocol (RESP), the healthcheck involves a three step approach. 
 
 1. Check if Dynomite and Redis are running as Linux processes. 
-2. Check if Dynomite can listen to a Redis PING and respond to a Redis `PONG`. This step ensures that the neither Dynomite nor Redis are zombie processes and are operational.
+2. Check if Dynomite can listen to a Redis `PING` and respond to a Redis `PONG`. This step ensures that the neither Dynomite nor Redis are zombie processes and are operational.
 3. Check if Dynomite can respond `OK` to a Redis `SETEX` with 1 second TTL. We use `SETEX` because we can expire the key without needed to fire another delete. This step ensures that although Dynomite and Redis are operational, they can still write traffic, which is not the case if the available memory has been exhausted or Redis for some reason runs in slave mode. 
 
 # Discovery
