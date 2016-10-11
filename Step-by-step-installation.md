@@ -230,7 +230,7 @@ dyn_o_mite:
   dyn_listen: 0.0.0.0:8101
   data_store: 0
   listen: 0.0.0.0:8102
-  dyn_seed_provider: dynomitemanager_provider
+  dyn_seed_provider: florida_provider
   servers:
     - 127.0.0.1:22122:1
   tokens: '1383429731'
@@ -942,7 +942,7 @@ SLF4J: Actual binding is of type [org.slf4j.impl.Log4jLoggerFactory]
   dyn_listen: 0.0.0.0:8101
   data_store: 0
   listen: 0.0.0.0:8102
-  dyn_seed_provider: dynomitemanager_provider
+  dyn_seed_provider: florida_provider
   servers:
   - 127.0.0.1:22122:1
   tokens: '3530913378'
