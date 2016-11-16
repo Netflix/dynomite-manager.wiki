@@ -1,5 +1,5 @@
 # Dynomite Manager Configuration
-Dynomite-manager leverages [Guice](https://github.com/google/guice) to reduce repetition and in favor of a more readable configuration. The registration of the listener takes place in the [web.xml](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager-web/src/main/webapp/WEB-INF/web.xml). [InjectedWebListener](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager/src/main/java/com/netflix/dynomitemanager/defaultimpl/InjectedWebListener.java) is the logical place were the injectors are created and configured. 
+Dynomite-manager leverages [Guice](https://github.com/google/guice) to reduce repetition and in favor of a more readable configuration. The registration of the listener takes place in the [web.xml](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager-web/src/main/webapp/WEB-INF/web.xml). [InjectedWebListener](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager/src/main/java/com/netflix/dynomitemanager/defaultimpl/InjectedWebListener.java) is the logical place where the injectors are created and configured. 
 
 ## Functional Areas
 |Configuration |Interface|Description|
