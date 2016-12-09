@@ -865,8 +865,8 @@ curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/stop
 curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/cluster_describe
 curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/startstorageprocess
 curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/stopstorageprocess
-curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/s3backup
-curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/s3restore
+curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/backup
+curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/restore
 curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/get_seeds
 ```
 
