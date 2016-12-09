@@ -868,6 +868,7 @@ curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/stopstorageproce
 curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/backup
 curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/restore
 curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/get_seeds
+curl -v http://localhost:8080/dynomitemanager-web/REST/v1/admin/status
 ```
 
 More details here: https://github.com/Netflix/dynomite-manager/wiki/REST-API
