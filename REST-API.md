@@ -22,3 +22,5 @@ The following operations are currently implemented in [DynomiteAdmin](https://gi
 `curl http://localhost:8080/REST/v1/admin/status`
 ![screen shot 2016-07-19 at 11 42 29 am](https://cloud.githubusercontent.com/assets/4562887/16962323/eefd9390-4da5-11e6-83c3-74373e6aee87.png)
 
+# Potential issues
+By default Jetty uses the same name of the Web project as the context root - in this case, `dynomitemanager-web`. This creates a problem because end up publishing the wrong endpoint. Make sure you set the context root properly such that the URL is as above.
