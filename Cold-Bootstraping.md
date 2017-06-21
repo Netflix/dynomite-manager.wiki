@@ -1,3 +1,5 @@
+# Design
+
 In designing our warm up feature, we considered the following principles:
 
 * Do not introduce inconsistencies;
@@ -16,7 +18,14 @@ Warm up or bootstrapping is triggered by a termination of a node. This is in tur
 4. A Dynomite node is fully warmed up if it has received all the data from the remote at the time the warm up process started. To determine if a node is warmed up we use the difference between the Redis master and the Redis slave offset. Both offsets are calculated from the Redis master node that was selected as the source of warm up. This gives us the correct view of how much data the remote Redis master node has streamed and how much data it believes the Redis slave node has received.
 5. Once master and slave are in sync, Dynomite is set to allow writes only.
 6. Redis is stopped from peer syncing by using  Redis “SLAVEOF NO ONE” command
-7. Dynomite is set back to normal state. Process checks health of Dynomite, if there is an issue Dynomite gets restarted.
+7. Dynomite is set back to normal state. Process checks the health of Dynomite, if there is an issue Dynomite gets restarted.
 8. Done!
 
+# Setting up Dynomite-manager
 
+There are 3 properties that control the warm up:
+* Enabling and disabling warm up: `dynomitemanager.dyno.warm.bootstrap	true` (boolean)
+* The Bytes difference after which we consider the master/slave in sync: `dynomitemanager.dyno.warm.bytes.sync.diff	100000` (integer)
+* The amount of time that warm up takes: `dynomitemanager.dyno.warm.msec.bootstraptime 900000` (integer)
+
+The first property effectively allows disabling warm up for caching use cases that data loss might be not an issue. The second property allows configuring the bytes difference. This value can be configured based on the Writes Per Second (WPS) throughput of the master node. Last, the amount of time that warm up takes should be configured based one the amount of RAM Redis takes. For example, in production we use for r3.2xlarge (64GB RAM) 900000 msec (15 min), r3.4xlarge (128GB RAM) 1800000 msec (30 min) and so forth.
