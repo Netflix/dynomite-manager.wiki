@@ -21,6 +21,10 @@ Warm up or bootstrapping is triggered by a termination of a node. This is in tur
 7. Dynomite is set back to normal state. Process checks the health of Dynomite, if there is an issue Dynomite gets restarted.
 8. Done!
 
+# Redis Configuration
+
+Configuring Redis to perform master/slave replication is not straightforward. For that reason, we provide some of the parameters we use in our [Redis Configuration](https://github.com/Netflix/dynomite-manager/wiki/Cold-Bootstraping).
+
 # Setting up Dynomite-manager
 
 There are 3 properties that control the warm up:
