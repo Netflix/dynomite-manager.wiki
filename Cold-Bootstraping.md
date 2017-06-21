@@ -25,6 +25,8 @@ Warm up or bootstrapping is triggered by a termination of a node. This is in tur
 
 Configuring Redis to perform master/slave replication is not straightforward. For that reason, we provide some of the parameters we use in our [Redis Configuration](https://github.com/Netflix/dynomite-manager/wiki/Cold-Bootstraping).
 
+You might also need to open the Redis port to the Security Group ingress on AWS on the Redis port (by default we use 22122).
+
 # Setting up Dynomite-manager
 
 There are 3 properties that control the warm up:
