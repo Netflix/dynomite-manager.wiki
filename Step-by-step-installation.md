@@ -34,6 +34,8 @@ java -version
 ```
 
 ### Cassandra 2.x
+Dynomite-manager has a dependency on Astyanax (Thrift) hence it can work with Cassandra 2.x There are plans to upgrade to the latest Datastax Driver. Hence, you may use the following version:
+
 ```bash
 wget https://archive.apache.org/dist/cassandra/2.1.9/apache-cassandra-2.1.9-bin.tar.gz
 tar -xzvf apache-cassandra-2.1.9-bin.tar.gz
