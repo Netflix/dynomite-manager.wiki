@@ -1,21 +1,26 @@
 # REST API
 
-The default prefix used in Dynomite Manager is as follows 
+Dynomite manager provides a REST endpoint to execute several administration commands. The default prefix used in Dynomite Manager is as follows 
 
 `http://localhost:8080/REST/v1/admin`
 
+The REST APIs tend to change based on the features. Below is a brief list but more accurate information can be retrieved from the [DynomiteAdmin](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager-core/src/main/java/com/netflix/dynomitemanager/resources/DynomiteAdmin.java).
+
 The following operations are currently implemented in [DynomiteAdmin](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager/src/main/java/com/netflix/dynomitemanager/resources/DynomiteAdmin.java), which is the central location for the REST calls
 
+* `/backup`: forces a [backup](https://github.com/Netflix/dynomite-manager/wiki/Backups-and-Restores)
+* `/consistency`: Get information for read/write consistency
+* `/cluster_describe`: responds with a JSON file of the cluster level information
+* `/hashtag`: get the [hashtag](https://github.com/Netflix/dynomite/blob/dev/notes/recommendation.md#hash-tags)
+* `/get_seeds`: responds with the hostnames and tokens
+* `/restore`:  forces a [restore](https://github.com/Netflix/dynomite-manager/wiki/Backups-and-Restores)
 * `/start`: starts Dynomite
 * `/stop`: stops Dynomite
 * `/startstorageprocess`: starts storage process
+* `/status`: get overall information about the node
 * `/stopstorageprocess`: stops storage process
-* `/get_seeds`: responds with the hostnames and tokens
-* `/cluster_describe`: responds with a JSON file of the cluster level information
-* `/backup`: forces an S3 backups
-* `/restore`:  forces an S3 restore
 * `/takesnapshot`: persist the storage data (if Redis) to the drive (based on configuration properties, this can be RDB or AOF)
-* `/status`:  returns the status of the processes managed by Dynomitemanager and itself.
+* `/version`: provides Dynomite-manager's version (not fully implemented)
 
 # Example
 
