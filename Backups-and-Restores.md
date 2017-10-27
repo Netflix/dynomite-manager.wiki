@@ -10,6 +10,6 @@ Dynomite-manager supports restoring a single node through a REST API, or the com
 ## Setting up backups/restores
 Dynomite-manager uses the fast properties, or external configuration, to define the backup/restore buckets as well as other related properties
 
-* `dynomitemanager.dyno.backup.bucket.name`: Object storage bucket name, where backed up files will be stored
-* `dynomitemanager.dyno.backup.restore.enabled`: `false` by default, enabling restores
-* `dynomitemanager.dyno.backup.snapshot.enabled`: `false` by default, enabling backups
+* `dbsidecar.common.dyno.backup.bucket.name`: Object storage bucket name, where backed up files will be stored
+* `dbsidecar.common.dyno.backup.restore.date`: `false` by default, enabling restores
+* `dbsidecar.common.dyno.backup.snapshot.enabled`: `false` by default, enabling backups
