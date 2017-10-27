@@ -1,8 +1,10 @@
-- [Discovery and Healthcheck](https://github.com/Netflix/dynomite-manager/wiki/Discovery-and-Healthcheck)
+- [Discovery and Instance Healthcheck](https://github.com/Netflix/dynomite-manager/wiki/Discovery-and-Healthcheck)
 - Node Configuration and Token Management for multi-region deployments
-- [Dynomite/Redis cold bootstrap (warm up)](https://github.com/Netflix/dynomite-manager/wiki/Cold-Bootstraping)
+- Dynamic,Typed Properties based on [Archaius 2](https://github.com/Netflix/archaius)
+-- High throughput and Thread Safe Configuration operations.
+- [Dynomite/Redis cold bootstrap (warm-up)](https://github.com/Netflix/dynomite-manager/wiki/Cold-Bootstraping)
 - [Monitoring and Insights Integration](https://github.com/Netflix/dynomite-manager/wiki/Monitoring-and-Insights-Integration)
 - Support multi-region Dynomite deployment via public IP.
-- Automated security group update in multi-region environment.
-- Object storage backups (AWS S3 implenentation provided)
-- REST API
+- Automated security group update in a multi-region environment.
+- [Object storage backups (AWS S3 implementation provided)](https://github.com/Netflix/dynomite-manager/wiki/S3-Backups-and-Restores)
+- [REST API](https://github.com/Netflix/dynomite-manager/wiki/REST-API)
