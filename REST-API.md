@@ -6,7 +6,7 @@ Dynomite manager provides a REST endpoint to execute several administration comm
 
 The REST APIs tend to change based on the features. Below is a brief list but more accurate information can be retrieved from the [DynomiteAdmin](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager-core/src/main/java/com/netflix/dynomitemanager/resources/DynomiteAdmin.java).
 
-The following operations are currently implemented in [DynomiteAdmin](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager/src/main/java/com/netflix/dynomitemanager/resources/DynomiteAdmin.java), which is the central location for the REST calls
+The following operations are currently implemented in [DynomiteAdmin](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager-core/src/main/java/com/netflix/dynomitemanager/resources/DynomiteAdmin.java), which is the central location for the REST calls
 
 * `/backup`: forces a [backup](https://github.com/Netflix/dynomite-manager/wiki/Backups-and-Restores)
 * `/consistency`: Get information for read/write consistency
